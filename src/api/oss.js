@@ -20,14 +20,16 @@ function buildUploadFormData(files) {
   return formData
 }
 
-export function setFileUpload(files, { isUploadThumb } = {}) {
+// showLoading: false 时不弹全屏「等待接口 Loading」（批量上传自带进度弹窗）；不传保持原行为
+export function setFileUpload(files, { isUploadThumb, showLoading } = {}) {
   return request({
     url: appendUserTokenQuery('/Common/setFileUpload'),
     method: 'post',
     params: isUploadThumb === undefined ? undefined : { isUploadThumb },
     data: buildUploadFormData(files),
     // 上传大文件(如 .bin 固件)可能很慢，取消 60s 超时限制
-    timeout: 0
+    timeout: 0,
+    ...(showLoading === false ? { showLoading: false } : {})
   })
 }
 

@@ -1,9 +1,9 @@
 # 官方图库批量上传交互方案
 
-> 文档类型：交互方案
-> 状态：Draft（待产品确认，未实现）
+> 文档类型：交互方案与实现说明
+> 状态：Active（2026-12-04 按本方案实现，第 8 节待确认项按建议定稿）
 > 最后核验：2026-12-04
-> 事实来源：`src/views/commerce/productImage/`、`src/components/Upload/multiUpload.vue`、`src/api/productImage.js`、`src/api/oss.js`、`src/utils/request.js`、`src/router/routes.js`
+> 事实来源：`src/views/commerce/productImage/batch.vue`、`batchModel.js`、`index.vue`、`src/api/productImage.js`、`src/api/oss.js`、`src/router/routes.js`、`tests/product-image-batch.test.mjs`
 
 ## 1. 目标
 
@@ -109,10 +109,27 @@
 - 第一期：第 3~5 节全部内容（统一设置、逐张填写与三个辅助、整体校验、串行上传与进度、重试）。
 - 第二期（可选）：**Excel 模板导入**。按当前选中的图片生成模板（每行一张图，列为 8 项文案），线下（如找人翻译）填好后导入，按文件名对应到图片。图片多、四语种需要翻译时最省事；需新增读取 Excel 的依赖。
 
-## 8. 待确认
+## 8. 已定（原待确认项，2026-12-04 按建议实现）
 
-1. 单批最多几张（建议 20）。
-2. 文件名是否自动带入简中标题。
-3. 统一设置的分类、适用产品、权重是否允许单张覆盖（建议第一期不做，个别图片上传后到列表编辑）。
-4. 是否做 Excel 导入，放不放第二期。
-5. 必须全部填完才能上传，还是允许只传已填完的（建议全部填完，避免漏传）。
+1. 单批最多 20 张（`BATCH_MAX`）。
+2. 文件名自动带入简中标题。
+3. 统一设置不允许单张覆盖，个别图片上传后到列表编辑。
+4. Excel 导入不做，留作第二期。
+5. 本批未完成的图片全部填完才能开始上传。
+
+## 9. 实现说明
+
+| 位置 | 内容 |
+| --- | --- |
+| `src/views/commerce/productImage/batchModel.js` | 纯逻辑：文件筛选（非图片 / 超 15 MB / 重复 / 超上限）、文件名带入标题、完成度、复制上一张、应用到未填写、权重、整体校验、提交字段、逐张串行上传（`runBatchUpload`） |
+| `src/views/commerce/productImage/batch.vue` | 页面，路由 `productImageBatchAdd`（`product-images/batch-add`，本地隐藏路由） |
+| `src/views/commerce/productImage/index.vue` | 列表页「批量上传」按钮，权限码同新增 |
+| `src/api/oss.js`、`src/api/productImage.js` | `setFileUpload` 增加可选 `showLoading`，`addProductImg` 增加可选请求配置；不传时与原来相同 |
+| `tests/product-image-batch.test.mjs` | `npm run test:image-batch` |
+
+与方案的细节差异：
+
+- 选图用页面自带的拖放区 + 隐藏文件框（不用 `el-upload`），只收图片，重复文件（名称 + 大小 + 修改时间相同）跳过；跳过的数量按原因提示。
+- 失败原因按卡在哪一步写「原图上传失败 / 新增记录失败」：请求层出错只抛 `'error'`、拿不到后端原文，后端原文仍由全局错误提示弹出。
+- 已上传完成的图片在列表里标「已完成」、不能再改，也不参与下一次上传；进度弹窗结束后可「继续编辑」「重试失败的」「返回列表」。本批全部完成后点「返回列表」会清空本批，还有未完成的保留。
+- 离开保护：上传中不能切走页面；页面被缓存，切换页面内容保留，刷新或关闭浏览器时有未上传的内容会提示。

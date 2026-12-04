@@ -18,9 +18,10 @@ export function getProductImgDetail(params) {
   })
 }
 
-// 新增公共图库图片
-export function addProductImg(data) {
+// 新增公共图库图片。config 为可选请求配置（批量上传传 { showLoading: false }），不传保持原行为
+export function addProductImg(data, config = {}) {
   return request({
+    ...config,
     url: '/ProductImg/addProductImg',
     method: 'post',
     data

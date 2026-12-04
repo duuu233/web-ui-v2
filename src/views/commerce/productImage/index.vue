@@ -29,6 +29,10 @@ function handleAdd() {
   router.push({ name: 'productImageAdd' })
 }
 
+function handleBatchAdd() {
+  router.push({ name: 'productImageBatchAdd' })
+}
+
 function handleEdit(row) {
   router.push({ name: 'productImageEdit', query: { id: row.productImgId } })
 }
@@ -60,6 +64,14 @@ function handleDetail(row) {
         @click="handleAdd"
       >
         新增图片
+      </el-button>
+      <el-button
+        v-permission="['Post_ProductImg_AddProductImg']"
+        size="small"
+        icon="Upload"
+        @click="handleBatchAdd"
+      >
+        批量上传
       </el-button>
     </ListToolbar>
 

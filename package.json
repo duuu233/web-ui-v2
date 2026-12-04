@@ -17,6 +17,7 @@
     "test:iot": "node --test tests/iot-admin.test.mjs",
     "menu:sync:iot": "node scripts/sync-admin-menu.mjs --scope=iot-monitoring",
     "test:intimg": "node --test tests/intimg-admin.test.mjs",
+    "test:image-batch": "node --test tests/product-image-batch.test.mjs",
     "menu:sync:intimg": "node scripts/sync-admin-menu.mjs --scope=intimg",
     "menu:sync:firmware": "node scripts/sync-admin-menu.mjs --scope=firmware"
   },

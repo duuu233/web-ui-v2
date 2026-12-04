@@ -296,7 +296,7 @@ Implemented API wrappers:
 
 Added UI routes:
 
-- `productImageList`, `productImageAdd`, `productImageEdit`, `productImageDetail`
+- `productImageList`, `productImageAdd`, `productImageEdit`, `productImageDetail`, `productImageBatchAdd` (batch upload, 2026-12-04; reuses upload + `addProductImg`)
 - `imageCategoryList`, `imageCategoryAdd`, `imageCategoryEdit`, `imageCategoryDetail`
 - `aiConfigList`
 

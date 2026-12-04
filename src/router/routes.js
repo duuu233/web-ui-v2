@@ -409,6 +409,17 @@ export const asyncRouterMap = [
         hidden: true
       },
       {
+        // 批量上传（2026-12-04）：本地隐藏路由，入口在列表页，复用新增权限，不需要后台菜单
+        path: 'product-images/batch-add',
+        name: 'productImageBatchAdd',
+        component: () => import('@/views/commerce/productImage/batch.vue'),
+        meta: {
+          title: '批量上传图库图片',
+          icon: 'sms-flash'
+        },
+        hidden: true
+      },
+      {
         path: 'product-images/edit',
         name: 'productImageEdit',
         component: () => import('@/views/commerce/productImage/edit.vue'),

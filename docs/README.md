@@ -29,6 +29,7 @@
 | [`product-version-fpga.md`](product-version-fpga.md) | Active | 优雅刷新管理（原 FPGA固件版本）页面、六项接口、字段与权限契约；只选 fpga16 产品、升级类型固定传 4。 |
 | [`intimg-admin.md`](intimg-admin.md) | Active | 内置图管理：槽位、设备状态、推送任务、设备锁六页，13 项 `/admin/intimg` 接口、连续前缀规则与菜单。 |
 | [`V2/`](V2/) | Reference | 产品提供的内置图需求（前端开发清单定稿、功能清单 v8、原型）与消息通知后台原型；当前实现口径分别以 `intimg-admin.md`、`iot-admin.md` 为准。 |
+| [`product-image-batch-upload.md`](product-image-batch-upload.md) | Draft | 官方图库（公共图库）批量上传交互方案：统一设置 + 逐张填写四语种文案、串行上传与「N/总数」进度；待产品确认，未实现。 |
 | [`dynamic-menu-sync.md`](dynamic-menu-sync.md) | Active | 后端动态菜单同步、验证和回滚流程。 |
 | [`api-integration-progress.md`](api-integration-progress.md) | Tracking | 当前接口接入进度与未完成项。 |
 | [`history/README.md`](history/README.md) | Active | 本地操作更新记录规则、模板与历史索引。 |
@@ -56,6 +57,7 @@ codegraph sync .
 - `Tracking`：持续维护的进度或核对清单，必须写清核验日期。
 - `Historical`：一次任务结束后冻结，只用于追溯。
 - `Superseded`：已被新文档替代，开头必须链接当前权威文档。
+- `Draft`：待确认的方案稿，尚未实现，不能作为当前实现依据；确认并实现后改为 Active 或并入对应 Active 文档。
 
 每份 Active 或 Tracking 文档应在标题下声明文档类型、状态、最后核验日期和事实来源。架构、接口、命令、权限或流程变化时，要同时更新负责该事实的文档。
 

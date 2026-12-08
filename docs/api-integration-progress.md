@@ -72,7 +72,8 @@ Implemented contract change:
 
 - Public-image add/edit submit the Swagger-declared `int32` field `grade`.
 - The shared add/edit/detail form displays the image weight as an integer; add mode defaults to `0`, and detail responses that omit the field fall back to `0` for compatibility.
-- The current Swagger `ProductImgDetailApiOut` still omits `grade`; the detail page consumes the field when the actual response provides it and otherwise uses the compatibility fallback.
+- As of 2026-12-08 Swagger declares `grade` on both `ProductImgApiOut` (list) and `ProductImgDetailApiOut` (detail); the detail form keeps the `0` fallback for older responses.
+- 2026-12-08: the list shows a `grade` column with an icon-triggered dialog; saving loads the detail first and resubmits the full record through `editProductImg` with only `grade` changed. See [`history/2026-12/2026-12-08-product-image-list-grade.md`](history/2026-12/2026-12-08-product-image-list-grade.md).
 
 Verification:
 

@@ -1,9 +1,11 @@
 <script setup name="productImageList">
+import { shallowRef } from 'vue'
 import { useRouter } from 'vue-router'
 import ListToolbar from '@/components/ListToolbar/index.vue'
 import PaginationBar from '@/components/PaginationBar/index.vue'
 import ProductImageFilters from './components/ProductImageFilters.vue'
 import ProductImageTable from './components/ProductImageTable.vue'
+import ProductImageGradeEditor from './components/ProductImageGradeEditor.vue'
 import { useProductImageList } from './useProductImageList'
 
 const router = useRouter()
@@ -19,11 +21,16 @@ const {
   deletingId,
   handleSearchList,
   handleResetSearch,
+  getList,
   handleSizeChange,
   handleCurrentChange,
   handleStatusChange,
   handleDelete
 } = useProductImageList()
+
+// 列表「权重」列旁的图标：弹框改权重，保存直接调编辑接口
+const gradeVisible = shallowRef(false)
+const gradeRow = shallowRef(null)
 
 function handleAdd() {
   router.push({ name: 'productImageAdd' })
@@ -39,6 +46,11 @@ function handleEdit(row) {
 
 function handleDetail(row) {
   router.push({ name: 'productImageDetail', query: { id: row.productImgId } })
+}
+
+function handleEditGrade(row) {
+  gradeRow.value = row
+  gradeVisible.value = true
 }
 </script>
 
@@ -84,6 +96,13 @@ function handleDetail(row) {
       @detail="handleDetail"
       @toggle-status="handleStatusChange"
       @delete="handleDelete"
+      @edit-grade="handleEditGrade"
+    />
+
+    <ProductImageGradeEditor
+      v-model:visible="gradeVisible"
+      :row="gradeRow"
+      @saved="getList"
     />
 
     <PaginationBar

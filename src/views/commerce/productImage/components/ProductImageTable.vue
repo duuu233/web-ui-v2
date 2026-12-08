@@ -1,5 +1,6 @@
 <script setup name="ProductImageTable">
 import { formatDateTime, getVerifyTagType } from '@/views/commerce/utils'
+import { gradeText } from '../gradeModel'
 
 defineProps({
   rows: { type: Array, default: () => [] },
@@ -8,7 +9,7 @@ defineProps({
   deletingId: { type: [Number, String], default: null }
 })
 
-const emit = defineEmits(['edit', 'detail', 'toggle-status', 'delete'])
+const emit = defineEmits(['edit', 'detail', 'toggle-status', 'delete', 'edit-grade'])
 
 const localizedColumns = [
   { locale: '简中', titleField: 'title', contentField: 'content' },
@@ -79,6 +80,24 @@ const localizedColumns = [
         min-width="170"
         show-overflow
       />
+      <vxe-column field="grade" title="权重" width="110" align="center">
+        <template #default="{ row }">
+          <div class="grade-cell">
+            <span class="grade-cell__value">{{ gradeText(row.grade) }}</span>
+            <el-button
+              v-permission="['Post_ProductImg_EditProductImg']"
+              class="grade-cell__edit"
+              size="small"
+              type="primary"
+              icon="EditPen"
+              link
+              title="修改权重"
+              aria-label="修改权重"
+              @click="emit('edit-grade', row)"
+            />
+          </div>
+        </template>
+      </vxe-column>
       <vxe-column title="状态" width="90" align="center">
         <template #default="{ row }">
           <el-tag :type="getVerifyTagType(row.verify)" effect="light" round>
@@ -183,6 +202,24 @@ const localizedColumns = [
 .localized-content__description {
   color: var(--app-text);
   font-size: 12px;
+}
+
+.grade-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.grade-cell__value {
+  color: var(--app-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.grade-cell__edit {
+  padding: 0 2px;
+  font-size: 14px;
 }
 
 .row-actions {

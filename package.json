@@ -19,6 +19,7 @@
     "test:intimg": "node --test tests/intimg-admin.test.mjs",
     "test:image-batch": "node --test tests/product-image-batch.test.mjs",
     "test:image-grade": "node --test tests/product-image-grade.test.mjs",
+    "test:faq-multi": "node --test tests/product-faq-multi.test.mjs",
     "menu:sync:intimg": "node scripts/sync-admin-menu.mjs --scope=intimg",
     "menu:sync:firmware": "node scripts/sync-admin-menu.mjs --scope=firmware"
   },

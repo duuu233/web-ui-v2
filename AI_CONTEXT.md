@@ -34,6 +34,7 @@ npm run test:product-device
 npm run test:iot
 npm run menu:sync:iot -- --help
 npm run test:intimg
+npm run test:faq-multi
 npm run menu:sync:intimg -- --help
 ```
 
@@ -98,6 +99,7 @@ VITE_APP_API_PREFIX（通常为 /ZoneAdmin）
 - 首页统计：用户总数、绑定设备数、订单金额、产品数、常见问题数；注册趋势使用 ECharts 柱状图，订单统计使用 `/Common/getStatisticsOrder` 和 ECharts 趋势图，均支持近一周、近一个月、近一年。
 - 用户管理：用户列表、详情、基础资料编辑、状态、星币账户调整与账户操作日志。
 - 图库管理：公共图库图片的列表、详情、新增、编辑、物理删除和启禁用；列表可按图库分类筛选并将所选分类 ID 作为 `categoryId` 传给列表接口；删除按 `productImgId` 提交 `id`，后端同时清理 OSS 文件；单条图片同时维护简中、英语、繁中和日文标题与说明，列表不再按 `language` 筛选，并只使用 `imgThumb` 展示缩略图；新增/编辑原图时上传接口携带 `isUploadThumb=1`，并优先使用返回的 `urlThumb` 作为缩略图；新增、编辑和详情共用表单维护整数权重 `grade`，新增默认值及旧详情缺失字段时均回落为 `0`；2026-12-08 起列表有「权重」列（列表出参已带 `grade`，缺失显示 `-`），旁边图标（权限同编辑 `Post_ProductImg_EditProductImg`）弹框修改：编辑接口是整条更新，保存时先取详情、按详情原样只替换 `grade` 调 `editProductImg`，详情缺必填项（四语种文案、图片、分类）时不提交、提示去编辑页补全，逻辑在 `gradeModel.js`；适用产品/设备选择为非必填。2026-12-04 起列表页有「批量上传」（本地隐藏路由 `productImageBatchAdd`，权限同新增）：单批最多 20 张，统一设置分类 / 适用产品 / 权重（可按顺序递减），逐张填四语种文案（文件名带入简中标题、复制上一张、应用到未填写），全部填完才能上传，逐张串行调同样的两个接口并显示进度，见 [`docs/product-image-batch-upload.md`](docs/product-image-batch-upload.md)。
+- 常见问题（用户端「操作指南」）：列表、详情、新增、编辑和启禁用，接口 `/Product/*ProductFaq*`。2026-12-11 起新增页「所属产品」可多选（默认「全部」，「全部」与具体产品互斥），提交时按所选产品逐个串行调原新增接口 `addProductFaq`，每个产品一条记录；部分失败时选择框只留失败的产品，可重新提交；编辑 / 查看仍是单条单选。逻辑在 `src/views/sms/productFaqList/faqProductModel.js`。
 - 图库分类：分类列表、详情、新增、编辑和启禁用；单条分类同时维护简中、英语、繁中和日文名称，列表不再按 `language` 筛选。
 - 订单管理：订单列表与详情；金额按订单 `language` 前置币种符号（`¥` 人民币、`$` 美元、`JP¥` 日元），接口返回 `currencySymbol` 时优先使用后端值；订单详情优先展示后端 `currencyName` 币种名称，旧数据缺失该字段时按 `language` 回退。
 - AI 配置：配置列表、编辑和启禁用；列表可按内容语种筛选。

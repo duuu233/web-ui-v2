@@ -24,7 +24,7 @@ Comparison result:
 
 - The previously completed Swagger comparison exposed 78 `/ZoneAdmin/*` endpoints; the public-image delete endpoint was added afterward and was rechecked separately on 2026-09-04.
 - Local `src/api` already covered all current Swagger `/ZoneAdmin/*` endpoints at the time of comparison.
-- The manual checklist lists one newer route that current Swagger did not expose when checked: `/ZoneAdmin/ProductVersion/getUserDeviceVersionDetail`. The code follows the manual checklist for product version detail.
+- The manual checklist lists one newer route that current Swagger did not expose when checked: `/ZoneAdmin/ProductVersion/getUserDeviceVersionDetail`. Rechecked on 2026-12-25: the code calls `/ProductVersion/getProductVersionDetail`, which Swagger exposes.
 
 Backend prefix:
 
@@ -97,7 +97,7 @@ Currency presentation (frontend display rules, last confirmed by the project own
 | Product management | Product management | Enable/disable product | Original function: `POST /ZoneAdmin/Product/setProductVerify` | Done. |
 | Product management | Product management | Product detail | Original function: `GET /ZoneAdmin/Product/getProductDetail` | Done. |
 | Device version | Device version settings | Version list | `GET /ZoneAdmin/ProductVersion/getProductVersionList` | Done. |
-| Device version | Device version settings | Version detail | `GET /ZoneAdmin/ProductVersion/getUserDeviceVersionDetail` | Done. This follows the manual checklist; current Swagger still listed `getProductVersionDetail` when checked. |
+| Device version | Device version settings | Version detail | `GET /ZoneAdmin/ProductVersion/getProductVersionDetail` | Done. Rechecked on 2026-12-25: both the code and Swagger use this path; `getUserDeviceVersionDetail` is only the local wrapper name. |
 | Device version | Device version settings | Add version | `POST /ZoneAdmin/ProductVersion/addProductVersion` | Done. |
 | Device version | Device version settings | Edit version | `POST /ZoneAdmin/ProductVersion/editProductVersion` | Done. |
 | Device version | Device version settings | Enable/disable version | `POST /ZoneAdmin/ProductVersion/setProductVersionVerify` | Done. |

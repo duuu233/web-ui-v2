@@ -23,7 +23,9 @@
 | 文档 | 状态 | 职责 |
 | --- | --- | --- |
 | [`project-structure.md`](project-structure.md) | Active | 当前目录、分层和模块组织。 |
-| [`interface-list.md`](interface-list.md) | Active | 已核对的管理后台接口清单与来源。 |
+| [`admin-features.md`](admin-features.md) | Active | 后台功能说明：各模块能做什么、业务规则、对用户端的影响、已发现的问题。 |
+| [`admin-api-reference.md`](admin-api-reference.md) | Active | 接口清单：当前全部接口的用途、参数、取值，以及不在 Swagger 中或没有使用的接口。 |
+| [`interface-list.md`](interface-list.md) | Active | 历次接口核对记录与字段变更原因；查当前接口用 `admin-api-reference.md`。 |
 | [`iot-admin.md`](iot-admin.md) | Active | IoT五页只读监控（含消息通知查询）、独立鉴权、演示数据、环境与菜单范围。 |
 | [`product-device.md`](product-device.md) | Active | 产品设备五项接口、WiFi产品约束、页面和独立菜单范围。 |
 | [`product-version-fpga.md`](product-version-fpga.md) | Active | 优雅刷新管理（原 FPGA固件版本）页面、六项接口、字段与权限契约；只选 fpga16 产品、升级类型固定传 4。 |
@@ -65,7 +67,7 @@ codegraph sync .
 
 历史记录使用 `history/YYYY-MM/YYYY-MM-DD-topic.md`。一项集中修改对应一份记录，不建立无限增长的单文件流水账。记录完成后保持冻结；若产生长期有效的结论，还要同步更新 AI_CONTEXT 或对应 Active 文档。
 
-最新记录：[2026-12-11 常见问题新增时所属产品可多选](history/2026-12/2026-12-11-faq-multi-product-add.md)（新增页多选产品，逐个串行调原新增接口，每个产品一条；编辑仍单条）。此前：[2026-12-08 公共图库列表权重](history/2026-12/2026-12-08-product-image-list-grade.md)（列表新增「权重」列，旁边图标弹框修改，保存先取详情再按整条调编辑接口）。此前：[2026-12-04 官方图库批量上传](history/2026-12/2026-12-04-product-image-batch-upload.md)。此前：[2026-11-23 左侧菜单可纵向滚动](history/2026-11/2026-11-23-sidebar-scroll.md)（全局 `.sidebar-container` 的 `overflow: hidden` 盖掉了侧栏自身的滚动，改为纵向可滚、高度由 top / bottom 决定）。上一条：[2026-11-19 IoT 消息通知查询](history/2026-11/2026-11-19-iot-notifications.md)（IoT管理下新增按设备查消息通知页；后台菜单 192 已写入）。
+最新记录：[2026-12-25 后台功能说明与接口清单](history/2026-12/2026-12-25-admin-features-api-docs.md)（新增两份文档，只改文档；列出 14 项待处理问题）。此前：[2026-12-11 常见问题新增时所属产品可多选](history/2026-12/2026-12-11-faq-multi-product-add.md)（新增页多选产品，逐个串行调原新增接口，每个产品一条；编辑仍单条）。此前：[2026-12-08 公共图库列表权重](history/2026-12/2026-12-08-product-image-list-grade.md)（列表新增「权重」列，旁边图标弹框修改，保存先取详情再按整条调编辑接口）。此前：[2026-12-04 官方图库批量上传](history/2026-12/2026-12-04-product-image-batch-upload.md)。此前：[2026-11-23 左侧菜单可纵向滚动](history/2026-11/2026-11-23-sidebar-scroll.md)（全局 `.sidebar-container` 的 `overflow: hidden` 盖掉了侧栏自身的滚动，改为纵向可滚、高度由 top / bottom 决定）。上一条：[2026-11-19 IoT 消息通知查询](history/2026-11/2026-11-19-iot-notifications.md)（IoT管理下新增按设备查消息通知页；后台菜单 192 已写入）。
 
 此前记录：[2026-11-13 FPGA版本调整](history/2026-11/2026-11-13-fpga-version-adjust.md)（改名、去升级类型默认传 4、只选 fpga16 产品；后台菜单改名待执行）。
 

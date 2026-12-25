@@ -162,7 +162,9 @@ VITE_APP_API_PREFIX（通常为 /ZoneAdmin）
 
 - [`docs/README.md`](docs/README.md)：文档导航、生命周期和维护规则。
 - [`docs/project-structure.md`](docs/project-structure.md)：当前目录与模块组织。
-- [`docs/interface-list.md`](docs/interface-list.md)：接口核对清单。
+- [`docs/admin-features.md`](docs/admin-features.md)：后台功能说明与已发现的问题。
+- [`docs/admin-api-reference.md`](docs/admin-api-reference.md)：当前接口清单（用途、参数、取值）。
+- [`docs/interface-list.md`](docs/interface-list.md)：接口核对记录与字段变更原因。
 - [`docs/api-integration-progress.md`](docs/api-integration-progress.md)：接口接入状态。
 - [`docs/iot-admin.md`](docs/iot-admin.md)：IoT只读接口、演示、环境和菜单。
 - [`docs/product-device.md`](docs/product-device.md)：产品设备接口、WiFi产品和菜单。
